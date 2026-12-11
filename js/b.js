@@ -111,7 +111,7 @@ function kur() {
     <div class="kap">
       <div class="alt-ust">
         <div><a href="#" class="logo">${LOGO}<span><b>${AYAR.ad}</b><small>${AYAR.altYazi}</small></span></a>
-          <p>Endüstriyel temizlik, kazı ve hafriyat, peyzaj, nakliye, bayındırlık ve inşaat. Güçlü altyapı, temiz çevre, sağlam gelecek.</p></div>
+          <p>Mersin kazı, hafriyat, nakliye, endüstriyel temizlik, peyzaj, bayındırlık ve inşaat. Güçlü altyapı, temiz çevre, sağlam gelecek.</p></div>
         <div><h4>Hizmetler</h4><ul>${HIZMETLER.map(([h, a]) => `<li><a href="${h}">${a}</a></li>`).join("")}</ul></div>
         <div><h4>Bağlantılar</h4><ul>${LINKLER.map(([h, a]) => `<li><a href="${h}">${a}</a></li>`).join("")}</ul></div>
         <div><h4>İletişim</h4><ul>
