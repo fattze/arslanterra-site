@@ -112,7 +112,7 @@ function kur() {
       <div class="alt-ust">
         <div><a href="#" class="logo">${LOGO}<span><b>${AYAR.ad}</b><small>${AYAR.altYazi}</small></span></a>
           <p>Mersin kazı, hafriyat, nakliye, endüstriyel temizlik, peyzaj, bayındırlık ve inşaat. Güçlü altyapı, temiz çevre, sağlam gelecek.</p></div>
-        <div><h4>Hizmetler</h4><ul>${HIZMETLER.map(([h, a]) => `<li><a href="${h}">${a}</a></li>`).join("")}</ul></div>
+        <div><h4>Hizmetler</h4><ul>${HIZMETLER.map(([h, a]) => `<li><a href="${h}">${a}</a></li>`).join("")}<li><a href="mersin-hafriyat">Mersin Hafriyat</a></li></ul></div>
         <div><h4>Bağlantılar</h4><ul>${LINKLER.map(([h, a]) => `<li><a href="${h}">${a}</a></li>`).join("")}</ul></div>
         <div><h4>İletişim</h4><ul>
           <li><a href="#iletisim" data-gl="tel"><span data-g="t">Telefonu göster</span></a></li>
@@ -270,13 +270,22 @@ function kur() {
   };
   const filmKapat = () => { pen.close(); cer.innerHTML = ""; };
   document.querySelectorAll("[data-film]").forEach(b => b.addEventListener("click", filmAc));
-  document.getElementById("film-kapat").addEventListener("click", filmKapat);
-  pen.addEventListener("click", e => { if (e.target === pen) filmKapat(); });
-  pen.addEventListener("close", () => { cer.innerHTML = ""; });
+  if (pen) document.getElementById("film-kapat").addEventListener("click", filmKapat);
+  if (pen) pen.addEventListener("click", e => { if (e.target === pen) filmKapat(); });
+  if (pen) pen.addEventListener("close", () => { cer.innerHTML = ""; });
+
+  // Alt sayfalarda, bu sayfada olmayan bölümlerin bağlantıları ana sayfaya gider
+  if (document.body.hasAttribute("data-altsayfa")) {
+    document.querySelectorAll('a[href^="#"]:not([data-gl])').forEach(a => {
+      const h = a.getAttribute("href");
+      if (h === "#") a.setAttribute("href", "./");
+      else if (!document.querySelector(h)) a.setAttribute("href", "./" + h);
+    });
+  }
 
   // Teklif formu -> WhatsApp
   const f = document.getElementById("teklif-formu");
-  f.addEventListener("submit", e => {
+  if (f) f.addEventListener("submit", e => {
     e.preventDefault();
     const t = n => f.elements[n].value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, n === "mesaj" ? 1000 : 120);
     const msg = `Merhaba, ${AYAR.ad} için teklif almak istiyorum:\n\nAd: ${t("ad")}\nFirma: ${t("firma")}\nTelefon: ${t("telefon")}\nHizmet: ${t("hizmet")}\n\n${t("mesaj")}`;
